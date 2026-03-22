@@ -1,0 +1,1242 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>¿Cuánto dinero está perdiendo tu empresa? — Elite Sigma Company</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,700;0,900;1,300;1,700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #0f0f0f;
+  --paper: #f9f6f0;
+  --white: #ffffff;
+  --accent: #c0392b;
+  --accent-light: #e8d5d3;
+  --gold: #9a7c3e;
+  --muted: #6b6457;
+  --border: #e2ddd5;
+  --dark: #151515;
+  --cat1: #c0392b;
+  --cat2: #d4832a;
+  --cat3: #c9a53a;
+  --cat4: #2e8b57;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--dark);
+  color: var(--paper);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ── PANTALLA INTRO ── */
+#screen-intro {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 28px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+#screen-intro::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(192,57,43,0.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.intro-brand {
+  font-family: 'Fraunces', serif;
+  font-size: 13px;
+  font-weight: 300;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 48px;
+  opacity: 0;
+  animation: fadeUp 0.6s ease forwards 0.2s;
+}
+
+.intro-gancho {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(36px, 6vw, 72px);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -1px;
+  margin-bottom: 28px;
+  max-width: 780px;
+  opacity: 0;
+  animation: fadeUp 0.6s ease forwards 0.4s;
+}
+.intro-gancho em {
+  font-style: italic;
+  color: var(--accent);
+}
+
+.intro-sub {
+  font-size: 16px;
+  font-weight: 300;
+  color: rgba(249,246,240,0.55);
+  line-height: 1.8;
+  max-width: 480px;
+  margin-bottom: 52px;
+  opacity: 0;
+  animation: fadeUp 0.6s ease forwards 0.6s;
+}
+
+.intro-meta {
+  display: flex;
+  gap: 32px;
+  justify-content: center;
+  margin-bottom: 44px;
+  opacity: 0;
+  animation: fadeUp 0.6s ease forwards 0.7s;
+}
+.meta-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: rgba(249,246,240,0.4);
+}
+.meta-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--gold); flex-shrink: 0; }
+
+/* ── FORMULARIO INICIAL ── */
+#screen-datos {
+  display: none;
+  min-height: 100vh;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 28px;
+  flex-direction: column;
+}
+
+.datos-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 12px;
+  padding: 48px 44px;
+  max-width: 520px;
+  width: 100%;
+  backdrop-filter: blur(10px);
+}
+
+.datos-title {
+  font-family: 'Fraunces', serif;
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  line-height: 1.2;
+}
+.datos-sub {
+  font-size: 14px;
+  font-weight: 300;
+  color: rgba(249,246,240,0.45);
+  margin-bottom: 32px;
+  line-height: 1.6;
+}
+
+.field { margin-bottom: 18px; }
+.field label {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: rgba(249,246,240,0.45);
+  margin-bottom: 8px;
+}
+.field input, .field select {
+  width: 100%;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 6px;
+  padding: 13px 16px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px;
+  color: var(--paper);
+  outline: none;
+  transition: border-color 0.2s, background 0.2s;
+}
+.field input::placeholder { color: rgba(249,246,240,0.25); }
+.field input:focus, .field select:focus {
+  border-color: rgba(192,57,43,0.5);
+  background: rgba(255,255,255,0.08);
+}
+.field select option { background: #222; color: var(--paper); }
+
+.giro-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.giro-btn {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 6px;
+  padding: 10px 14px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  color: rgba(249,246,240,0.6);
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.15s;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.giro-btn:hover { border-color: rgba(192,57,43,0.4); color: var(--paper); background: rgba(192,57,43,0.08); }
+.giro-btn.sel { border-color: var(--accent); background: rgba(192,57,43,0.12); color: var(--paper); font-weight: 600; }
+
+.tamano-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 4px;
+}
+.tamano-btn {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 6px;
+  padding: 12px 14px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  color: rgba(249,246,240,0.6);
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.15s;
+}
+.tamano-btn:hover { border-color: rgba(192,57,43,0.4); color: var(--paper); }
+.tamano-btn.sel { border-color: var(--accent); background: rgba(192,57,43,0.12); color: var(--paper); font-weight: 600; }
+.tamano-num { font-family: 'Fraunces', serif; font-size: 20px; font-weight: 700; display: block; margin-bottom: 2px; color: var(--paper); }
+.tamano-label { font-size: 11px; color: rgba(249,246,240,0.4); }
+
+/* ── BOTONES PRINCIPALES ── */
+.btn-primary {
+  width: 100%;
+  background: var(--accent);
+  border: none;
+  border-radius: 6px;
+  padding: 16px 28px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  color: white;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+  margin-top: 8px;
+}
+.btn-primary:hover { background: #a93226; }
+.btn-primary:active { transform: scale(0.99); }
+.btn-primary:disabled { background: rgba(255,255,255,0.1); cursor: not-allowed; color: rgba(249,246,240,0.3); }
+
+/* ── PANTALLA QUIZ ── */
+#screen-quiz {
+  display: none;
+  min-height: 100vh;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 28px;
+  position: relative;
+}
+
+.quiz-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  background: var(--accent);
+  transition: width 0.4s ease;
+  z-index: 100;
+}
+
+.quiz-counter {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(249,246,240,0.3);
+  margin-bottom: 40px;
+  text-align: center;
+}
+.quiz-counter span { color: var(--accent); }
+
+.quiz-card {
+  max-width: 680px;
+  width: 100%;
+}
+
+.quiz-area {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.quiz-area::before {
+  content: '';
+  width: 20px;
+  height: 1px;
+  background: var(--gold);
+}
+
+.quiz-question {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(24px, 4vw, 38px);
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 40px;
+  letter-spacing: -0.5px;
+}
+
+.quiz-options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.quiz-opt {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 8px;
+  padding: 18px 22px;
+  cursor: pointer;
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  transition: all 0.2s;
+  text-align: left;
+  font-family: 'DM Sans', sans-serif;
+}
+.quiz-opt:hover {
+  border-color: rgba(255,255,255,0.2);
+  background: rgba(255,255,255,0.07);
+  transform: translateX(4px);
+}
+.quiz-opt.sel {
+  border-color: var(--accent);
+  background: rgba(192,57,43,0.1);
+  transform: translateX(4px);
+}
+.quiz-opt.sel .opt-letter {
+  background: var(--accent);
+  color: white;
+  border-color: var(--accent);
+}
+
+.opt-letter {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255,255,255,0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  color: rgba(249,246,240,0.4);
+  flex-shrink: 0;
+  transition: all 0.2s;
+}
+
+.opt-content { flex: 1; }
+.opt-text {
+  font-size: 15px;
+  font-weight: 400;
+  color: rgba(249,246,240,0.85);
+  line-height: 1.5;
+}
+
+.quiz-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 40px;
+}
+.btn-back-quiz {
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 6px;
+  padding: 12px 20px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  color: rgba(249,246,240,0.4);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.btn-back-quiz:hover { border-color: rgba(255,255,255,0.2); color: var(--paper); }
+.btn-next-quiz {
+  background: var(--accent);
+  border: none;
+  border-radius: 6px;
+  padding: 14px 32px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: white;
+  cursor: pointer;
+  transition: all 0.15s;
+  opacity: 0.4;
+  pointer-events: none;
+}
+.btn-next-quiz.ready { opacity: 1; pointer-events: all; }
+.btn-next-quiz.ready:hover { background: #a93226; }
+
+/* ── PANTALLA CONTACTO ── */
+#screen-contacto {
+  display: none;
+  min-height: 100vh;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 28px;
+  flex-direction: column;
+  position: relative;
+}
+
+#screen-contacto::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 60% 50% at 50% 100%, rgba(192,57,43,0.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.contacto-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 12px;
+  padding: 48px 44px;
+  max-width: 520px;
+  width: 100%;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+.contacto-icon { font-size: 40px; margin-bottom: 20px; }
+.contacto-title {
+  font-family: 'Fraunces', serif;
+  font-size: 26px;
+  font-weight: 700;
+  margin-bottom: 10px;
+  line-height: 1.2;
+}
+.contacto-sub {
+  font-size: 14px;
+  font-weight: 300;
+  color: rgba(249,246,240,0.45);
+  line-height: 1.7;
+  margin-bottom: 32px;
+}
+.contacto-promise {
+  background: rgba(154,124,62,0.1);
+  border: 1px solid rgba(154,124,62,0.2);
+  border-radius: 6px;
+  padding: 14px 18px;
+  font-size: 13px;
+  color: rgba(249,246,240,0.6);
+  line-height: 1.6;
+  margin-bottom: 28px;
+  text-align: left;
+}
+.contacto-promise strong { color: var(--gold); display: block; margin-bottom: 4px; font-size: 11px; letter-spacing: 1px; text-transform: uppercase; }
+
+/* ── PANTALLA RESULTADO ── */
+#screen-resultado {
+  display: none;
+  min-height: 100vh;
+  flex-direction: column;
+  align-items: center;
+  padding: 80px 28px;
+  position: relative;
+  overflow: hidden;
+}
+
+.resultado-bg {
+  position: fixed;
+  inset: 0;
+  opacity: 0.06;
+  font-family: 'Fraunces', serif;
+  font-size: 280px;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.resultado-content {
+  max-width: 720px;
+  width: 100%;
+  position: relative;
+  z-index: 1;
+}
+
+.resultado-cat-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 20px;
+  padding: 6px 16px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 28px;
+}
+
+.resultado-titulo {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(32px, 5vw, 54px);
+  font-weight: 900;
+  line-height: 1.05;
+  margin-bottom: 8px;
+  letter-spacing: -1px;
+}
+
+.resultado-empresa {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(18px, 3vw, 28px);
+  font-weight: 300;
+  font-style: italic;
+  color: rgba(249,246,240,0.45);
+  margin-bottom: 40px;
+}
+
+.resultado-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.08), transparent);
+  margin: 32px 0;
+}
+
+.resultado-body {
+  font-size: 16px;
+  font-weight: 300;
+  line-height: 1.9;
+  color: rgba(249,246,240,0.75);
+}
+.resultado-body p { margin-bottom: 20px; }
+.resultado-body strong { color: var(--paper); font-weight: 600; }
+
+.resultado-perdida {
+  border-radius: 8px;
+  padding: 24px 28px;
+  margin: 32px 0;
+}
+.perdida-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+  opacity: 0.7;
+}
+.perdida-rango {
+  font-family: 'Fraunces', serif;
+  font-size: 42px;
+  font-weight: 900;
+  line-height: 1;
+  margin-bottom: 8px;
+}
+.perdida-nota {
+  font-size: 13px;
+  font-weight: 300;
+  opacity: 0.6;
+  line-height: 1.5;
+}
+
+.resultado-siguiente {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 8px;
+  padding: 24px 28px;
+  margin-top: 32px;
+}
+.siguiente-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(249,246,240,0.35);
+  margin-bottom: 10px;
+}
+.siguiente-text {
+  font-size: 15px;
+  font-weight: 400;
+  color: rgba(249,246,240,0.75);
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+.btn-wa {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: #25d366;
+  border: none;
+  border-radius: 6px;
+  padding: 15px 28px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: white;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.2s;
+  width: 100%;
+  justify-content: center;
+  margin-bottom: 10px;
+}
+.btn-wa:hover { background: #1ebe5c; }
+
+.btn-email {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 6px;
+  padding: 14px 28px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  color: rgba(249,246,240,0.6);
+  cursor: pointer;
+  transition: all 0.2s;
+  width: 100%;
+  justify-content: center;
+}
+.btn-email:hover { border-color: rgba(255,255,255,0.25); color: var(--paper); }
+
+.resultado-footer {
+  margin-top: 48px;
+  text-align: center;
+  font-size: 12px;
+  color: rgba(249,246,240,0.25);
+  line-height: 1.6;
+}
+.resultado-footer strong { color: rgba(249,246,240,0.4); }
+
+/* ── ANIMACIONES ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in {
+  opacity: 0;
+  animation: fadeUp 0.5s ease forwards;
+}
+
+/* ── UTILIDADES ── */
+.screen { display: flex; }
+.hidden { display: none !important; }
+
+@media (max-width: 600px) {
+  .datos-card, .contacto-card { padding: 32px 24px; }
+  .giro-grid, .tamano-grid { grid-template-columns: 1fr; }
+  .intro-meta { flex-direction: column; gap: 12px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ══ PANTALLA 1: INTRO ══ -->
+<div id="screen-intro" class="screen">
+  <div class="intro-brand">Elite Sigma Company · Diagnóstico Empresarial</div>
+
+  <h1 class="intro-gancho">
+    ¿Cuánto dinero está perdiendo<br>
+    tu empresa <em>sin saberlo?</em>
+  </h1>
+
+  <p class="intro-sub">
+    5 preguntas. 3 minutos. Un diagnóstico real sobre el estado de tu empresa — sin costo, sin trampa, sin venderte nada al final.
+  </p>
+
+  <div class="intro-meta">
+    <div class="meta-item"><div class="meta-dot"></div> 5 preguntas</div>
+    <div class="meta-item"><div class="meta-dot"></div> Resultado personalizado</div>
+    <div class="meta-item"><div class="meta-dot"></div> 100% gratuito</div>
+  </div>
+
+  <button class="btn-primary" style="max-width:340px; animation: fadeUp 0.6s ease forwards 0.8s; opacity:0;"
+    onclick="showScreen('datos')">
+    Comenzar diagnóstico →
+  </button>
+</div>
+
+<!-- ══ PANTALLA 2: DATOS INICIALES ══ -->
+<div id="screen-datos" class="screen hidden" style="flex-direction:column;">
+  <div class="datos-card fade-in">
+    <div class="datos-title">Primero, cuéntanos sobre ti</div>
+    <div class="datos-sub">Usaremos estos datos para personalizar tu diagnóstico. Nada más.</div>
+
+    <div class="field">
+      <label>Tu nombre</label>
+      <input type="text" id="d-nombre" placeholder="¿Cómo te llamas?">
+    </div>
+
+    <div class="field">
+      <label>Nombre de tu empresa</label>
+      <input type="text" id="d-empresa" placeholder="¿Cómo se llama tu negocio?">
+    </div>
+
+    <div class="field">
+      <label>¿A qué se dedica tu empresa?</label>
+      <div class="giro-grid">
+        <button class="giro-btn" onclick="selGiro(this,'comercio')">🛍️ Comercio</button>
+        <button class="giro-btn" onclick="selGiro(this,'servicios')">🤝 Servicios</button>
+        <button class="giro-btn" onclick="selGiro(this,'manufactura')">⚙️ Manufactura</button>
+        <button class="giro-btn" onclick="selGiro(this,'restaurante')">🍽️ Restaurante</button>
+        <button class="giro-btn" onclick="selGiro(this,'salud')">🏥 Salud</button>
+        <button class="giro-btn" onclick="selGiro(this,'tecnologia')">💻 Tecnología</button>
+        <button class="giro-btn" onclick="selGiro(this,'construccion')">🏗️ Construcción</button>
+        <button class="giro-btn" onclick="selGiro(this,'otro')">📌 Otro</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>¿Cuántas personas trabajan contigo?</label>
+      <div class="tamano-grid">
+        <button class="tamano-btn" onclick="selTamano(this,'micro','1–10')">
+          <span class="tamano-num">1–10</span>
+          <span class="tamano-label">Solo o microempresa</span>
+        </button>
+        <button class="tamano-btn" onclick="selTamano(this,'pequeña','11–30')">
+          <span class="tamano-num">11–30</span>
+          <span class="tamano-label">Empresa pequeña</span>
+        </button>
+        <button class="tamano-btn" onclick="selTamano(this,'mediana','31–100')">
+          <span class="tamano-num">31–100</span>
+          <span class="tamano-label">Empresa mediana</span>
+        </button>
+        <button class="tamano-btn" onclick="selTamano(this,'grande','100+')">
+          <span class="tamano-num">100+</span>
+          <span class="tamano-label">Empresa grande</span>
+        </button>
+      </div>
+    </div>
+
+    <button class="btn-primary" id="btn-iniciar" onclick="iniciarQuiz()" disabled>
+      Ver mis preguntas →
+    </button>
+  </div>
+</div>
+
+<!-- ══ PANTALLA 3: QUIZ ══ -->
+<div id="screen-quiz" class="screen hidden" style="flex-direction:column;">
+  <div class="quiz-progress" id="quiz-progress"></div>
+
+  <div class="quiz-counter">
+    Pregunta <span id="q-num">1</span> de 5
+  </div>
+
+  <div class="quiz-card fade-in" id="quiz-card">
+    <div class="quiz-area" id="q-area"></div>
+    <div class="quiz-question" id="q-question"></div>
+    <div class="quiz-options" id="q-options"></div>
+    <div class="quiz-nav">
+      <button class="btn-back-quiz" id="btn-back-q" onclick="prevQuestion()">← Anterior</button>
+      <button class="btn-next-quiz" id="btn-next-q" onclick="nextQuestion()">
+        <span id="btn-next-label">Siguiente →</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ PANTALLA 4: CONTACTO ══ -->
+<div id="screen-contacto" class="screen hidden" style="flex-direction:column;">
+  <div class="contacto-card fade-in">
+    <div class="contacto-icon">📊</div>
+    <div class="contacto-title">Tu diagnóstico está listo</div>
+    <div class="contacto-sub">Ingresa tu WhatsApp y correo para recibir tu resultado. Lo enviamos ahora mismo — sin esperas, sin costo.</div>
+
+    <div class="contacto-promise">
+      <strong>Nuestra promesa</strong>
+      Tu resultado es real y completo. No es un resumen genérico ni un gancho para venderte algo. Si después de leerlo quieres hablar con nosotros, esa decisión es tuya.
+    </div>
+
+    <div class="field">
+      <label>Tu WhatsApp</label>
+      <input type="tel" id="c-whatsapp" placeholder="10 dígitos, ej. 2291234567">
+    </div>
+
+    <div class="field">
+      <label>Tu correo electrónico</label>
+      <input type="email" id="c-email" placeholder="para@enviarte.com">
+    </div>
+
+    <button class="btn-primary" onclick="mostrarResultado()">
+      Ver mi diagnóstico ahora →
+    </button>
+  </div>
+</div>
+
+<!-- ══ PANTALLA 5: RESULTADO ══ -->
+<div id="screen-resultado" class="screen hidden" style="flex-direction:column;">
+  <div class="resultado-bg" id="res-bg-text"></div>
+
+  <div class="resultado-content">
+    <div class="resultado-cat-badge" id="res-badge"></div>
+    <div class="resultado-titulo" id="res-titulo"></div>
+    <div class="resultado-empresa" id="res-empresa"></div>
+
+    <div class="resultado-divider"></div>
+
+    <div class="resultado-body" id="res-body"></div>
+
+    <div class="resultado-perdida" id="res-perdida"></div>
+
+    <div class="resultado-divider"></div>
+
+    <div class="resultado-siguiente">
+      <div class="siguiente-label">¿Qué sigue?</div>
+      <div class="siguiente-text" id="res-siguiente"></div>
+      <a href="#" class="btn-wa" id="btn-wa-resultado">
+        💬 Hablar con un asesor por WhatsApp
+      </a>
+      <button class="btn-email" onclick="copiarResultado()">
+        📋 Copiar mi diagnóstico
+      </button>
+    </div>
+
+    <div class="resultado-footer">
+      Diagnóstico generado por <strong>Elite Sigma Company</strong><br>
+      Consultoría de mejora continua para PYMES · Veracruz, México
+    </div>
+  </div>
+</div>
+
+<script>
+// ══ CAPTURA UTM PARAMETERS ══
+// Se leen automáticamente de la URL al cargar la página.
+// Ejemplo de URL con UTM:
+//   /quiz?utm_source=linkedin&utm_medium=post&utm_campaign=storytelling_vaca&utm_content=video_jueves
+// Si no hay UTM en la URL los campos quedan como 'directo' / 'sin_dato'.
+const _utmParams = new URLSearchParams(window.location.search);
+const UTM = {
+  source:   _utmParams.get('utm_source')   || 'directo',
+  medium:   _utmParams.get('utm_medium')   || 'sin_dato',
+  campaign: _utmParams.get('utm_campaign') || 'sin_dato',
+  content:  _utmParams.get('utm_content')  || 'sin_dato',
+  term:     _utmParams.get('utm_term')     || 'sin_dato'
+};
+
+// ══ ESTADO GLOBAL ══
+const S = {
+  nombre: '', empresa: '', giro: '', tamanoKey: '', tamanoLabel: '',
+  whatsapp: '', email: '',
+  respuestas: [null, null, null, null, null],
+  preguntaActual: 0,
+  perfilPuntos: { DECIDIDOR: 0, ANALITICO: 0, RELACIONAL: 0 },
+  catPuntos: { A: 0, B: 0, C: 0, D: 0 }
+};
+
+// ══ PREGUNTAS ══
+const PREGUNTAS = [
+  {
+    area: 'Operación y procesos',
+    pregunta: '¿Qué pasa cuando algo sale mal en la operación de tu empresa?',
+    opciones: [
+      { letra: 'A', texto: 'Lo resuelvo yo directamente — es más rápido que explicarle a alguien cómo hacerlo.', cat: 'A', perfil: 'DECIDIDOR' },
+      { letra: 'B', texto: 'Mi equipo lo resuelve, pero sin un proceso claro. Cada quien lo hace a su manera.', cat: 'B', perfil: 'RELACIONAL' },
+      { letra: 'C', texto: 'Seguimos algún procedimiento, aunque no siempre funciona como debería.', cat: 'C', perfil: 'ANALITICO' },
+      { letra: 'D', texto: 'Tenemos protocolos definidos y el equipo los aplica sin necesitar que yo esté.', cat: 'D', perfil: 'ANALITICO' }
+    ]
+  },
+  {
+    area: 'Equipo y personas',
+    pregunta: '¿Cómo describirías la situación de tu equipo hoy?',
+    opciones: [
+      { letra: 'A', texto: 'Alta rotación — siempre estoy entrenando a alguien nuevo y el conocimiento se va con ellos.', cat: 'A', perfil: 'RELACIONAL' },
+      { letra: 'B', texto: 'El equipo es estable pero no sé bien si rinde lo que debería rendir.', cat: 'B', perfil: 'ANALITICO' },
+      { letra: 'C', texto: 'Hay una o dos personas clave que sostienen todo — si se van, tengo un problema serio.', cat: 'C', perfil: 'RELACIONAL' },
+      { letra: 'D', texto: 'El equipo funciona bien y puedo medirlo con indicadores claros.', cat: 'D', perfil: 'ANALITICO' }
+    ]
+  },
+  {
+    area: 'Ventas y clientes',
+    pregunta: 'Sobre las ventas de tu empresa en los últimos 3 meses...',
+    opciones: [
+      { letra: 'A', texto: 'Bajaron y no tengo claro por qué. Algo cambió pero no sé exactamente qué.', cat: 'A', perfil: 'RELACIONAL' },
+      { letra: 'B', texto: 'Se mantienen, pero siento que podría vender más y no sé qué me lo está frenando.', cat: 'B', perfil: 'ANALITICO' },
+      { letra: 'C', texto: 'Crecieron, pero los márgenes no mejoraron igual. Vendo más pero no gano más.', cat: 'C', perfil: 'DECIDIDOR' },
+      { letra: 'D', texto: 'Crecieron y los márgenes también. El negocio va en la dirección correcta.', cat: 'D', perfil: 'DECIDIDOR' }
+    ]
+  },
+  {
+    area: 'Finanzas y márgenes',
+    pregunta: 'Cuando termina el mes, ¿sabes exactamente a dónde fue tu dinero?',
+    opciones: [
+      { letra: 'A', texto: 'No llevo registros formales. Opero más por intuición y por lo que me dice mi experiencia.', cat: 'A', perfil: 'RELACIONAL' },
+      { letra: 'B', texto: 'Tengo algunos datos, pero no los reviso de forma estructurada ni regular.', cat: 'B', perfil: 'ANALITICO' },
+      { letra: 'C', texto: 'Tengo información, pero no siempre sé cómo interpretarla para tomar decisiones con ella.', cat: 'C', perfil: 'ANALITICO' },
+      { letra: 'D', texto: 'Reviso indicadores regularmente y tomo decisiones con base en datos concretos.', cat: 'D', perfil: 'ANALITICO' }
+    ]
+  },
+  {
+    area: 'Liderazgo y decisiones',
+    pregunta: 'Cuando enfrentas una decisión importante para tu empresa, ¿qué pasa normalmente?',
+    opciones: [
+      { letra: 'A', texto: 'La tomo yo solo, rápido. Prefiero actuar y corregir sobre la marcha que quedarme paralizado.', cat: 'A', perfil: 'DECIDIDOR' },
+      { letra: 'B', texto: 'Analizo bien antes de moverme. Necesito entender el panorama completo antes de decidir.', cat: 'B', perfil: 'ANALITICO' },
+      { letra: 'C', texto: 'Consulto con personas de confianza. La decisión final es mía, pero valoro escuchar perspectivas.', cat: 'C', perfil: 'RELACIONAL' },
+      { letra: 'D', texto: 'Tenemos un proceso claro con criterios definidos. Las decisiones importantes no dependen solo de mí.', cat: 'D', perfil: 'ANALITICO' }
+    ]
+  }
+];
+
+// ══ CATEGORÍAS DE RESULTADO ══
+const CATEGORIAS = {
+  1: {
+    key: 'cat1',
+    emoji: '🔴',
+    badge: 'Modo supervivencia',
+    titulo: 'El negocio funciona\nporque tú no paras.',
+    color: '#c0392b',
+    bgText: '01',
+    perdidaRango: '20% – 35%',
+    perdidaNota: 'de tu facturación mensual estimada en ineficiencias no identificadas, basado en rangos documentados por Lean Manufacturing para empresas en esta etapa operativa.',
+    siguiente: 'Lo que necesitas ahora no es trabajar más — es entender exactamente dónde se va el dinero y por qué el negocio depende tanto de ti. Un diagnóstico integral es el primer paso para cambiar eso.'
+  },
+  2: {
+    key: 'cat2',
+    emoji: '🟡',
+    badge: 'Potencial bloqueado',
+    titulo: 'Tienes lo necesario\npara crecer.',
+    color: '#d4832a',
+    bgText: '02',
+    perdidaRango: '15% – 25%',
+    perdidaNota: 'de potencial de facturación que no estás capturando — no en gastos que ves, sino en oportunidades que el caos operativo no te deja aprovechar.',
+    siguiente: 'El problema no es esfuerzo — es dirección. Un diagnóstico de procesos y estructura te da claridad sobre dónde aplicar ese esfuerzo para que el crecimiento se sostenga.'
+  },
+  3: {
+    key: 'cat3',
+    emoji: '🟠',
+    badge: 'En transición',
+    titulo: 'Lo que te trajo\nhasta aquí ya no alcanza.',
+    color: '#c9a53a',
+    bgText: '03',
+    perdidaRango: '10% – 18%',
+    perdidaNota: 'en costos de escala e ineficiencias de crecimiento — el precio invisible de hacer las cosas de forma manual cuando ya podrías tener sistemas que lo hagan solos.',
+    siguiente: 'Estás en el punto más interesante: tienes la base para construir algo que dure. Lo que falta es afinar lo que ya existe y preparar la operación para el siguiente nivel.'
+  },
+  4: {
+    key: 'cat4',
+    emoji: '🟢',
+    badge: 'Base sólida',
+    titulo: 'Construiste algo\nque funciona.',
+    color: '#2e8b57',
+    bgText: '04',
+    perdidaRango: '5% – 12%',
+    perdidaNota: 'en oportunidades de optimización que ya tienes capacidad de implementar — automatización, eficiencia fina y preparación para escalar sin que el crecimiento rompa lo que construiste.',
+    siguiente: 'El reto en esta etapa es diferente: no resolver problemas urgentes sino optimizar lo que ya funciona. Un diagnóstico avanzado encuentra los últimos ajustes que marcan la diferencia entre crecer bien y crecer mal.'
+  }
+};
+
+// ══ TEXTOS NARRATIVOS POR CATEGORÍA Y GIRO ══
+function getTextoNarrativo(cat, nombre, empresa, giro, tamano) {
+  const giroTexto = {
+    comercio: 'del comercio', servicios: 'de servicios', manufactura: 'de manufactura',
+    restaurante: 'gastronómico', salud: 'de salud', tecnologia: 'tecnológico',
+    construccion: 'de construcción', otro: 'empresarial'
+  }[giro] || 'empresarial';
+
+  const tamanoTexto = {
+    micro: 'un negocio que llevas prácticamente solo',
+    pequeña: `una empresa con tu tamaño`,
+    mediana: `una operación del tamaño de ${empresa}`,
+    grande: `una empresa de más de 100 personas`
+  }[tamano] || 'tu empresa';
+
+  const textos = {
+    1: `<p><strong>${nombre}</strong>, lo que describes es el patrón más común en empresas ${giroTexto} que crecieron a pulso y esfuerzo propio.</p>
+<p>En ${empresa} todo funciona porque tú estás ahí. Llegas temprano, resuelves lo que otros no saben resolver, y cuando te vas — aunque sea de vacaciones — algo siempre falla o te llaman para decidir algo que debería poderse decidir sin ti. El equipo rota, los procesos no están escritos en ningún lado y las finanzas las llevas más o menos de memoria.</p>
+<p>No es que seas mal empresario. Es que construiste ${tamanoTexto} con lo que tenías, y ahora llegaste al límite de lo que ese modelo puede sostener.</p>`,
+
+    2: `<p><strong>${nombre}</strong>, ${empresa} tiene ventas, tiene equipo, tiene operación. Hay días en que todo fluye y piensas que ya lo tienes resuelto.</p>
+<p>Y hay otros donde un solo problema tira todo lo que construiste la semana anterior. El patrón es conocido: creces, el caos crece contigo, apagas incendios, estabilizas, y vuelves a crecer. Nunca termina de cuajar porque cada vez que subes un escalón, la estructura que tienes no estaba lista para soportarlo.</p>
+<p>Para ${tamanoTexto}, ese ciclo tiene un costo real — no en gastos que ves en tu estado de cuenta, sino en oportunidades que el equipo no puede aprovechar porque está ocupado resolviendo lo urgente en lugar de hacer lo importante.</p>`,
+
+    3: `<p><strong>${nombre}</strong>, ${empresa} tiene más estructura que la mayoría de empresas ${giroTexto} de tu tamaño. Hay personas con roles definidos, algo de documentación, indicadores que revisas de vez en cuando.</p>
+<p>Pero hay algo que no termina de funcionar. Hay una o dos personas que concentran demasiado conocimiento — si se van, se van con la operación. Hay decisiones que se toman de formas distintas dependiendo de quién esté ese día. Hay sistemas que funcionaban bien antes y que ya no escalan a lo que ${empresa} necesita hoy.</p>
+<p>Estás en el punto de inflexión más importante: lo que construiste hasta aquí fue suficiente para llegar donde estás. No es suficiente para lo que sigue.</p>`,
+
+    4: `<p><strong>${nombre}</strong>, lo que has construido en ${empresa} es raro. La mayoría de negocios ${giroTexto} nunca llega a tener procesos claros, equipo que se puede medir y claridad real de los números.</p>
+<p>Tienes eso. Las decisiones se toman con criterio, no solo con intuición. Cuando algo sale mal hay un mecanismo para resolverlo que no depende de que estés tú presente. El negocio funciona — y eso es mucho más de lo que se puede decir de la mayoría.</p>
+<p>Lo que sigue en esta etapa es diferente: no resolver problemas urgentes sino afinar lo que ya funciona para que rinda más. Automatizar lo que todavía se hace a mano. Preparar la operación para el siguiente nivel sin que el salto rompa lo que ya construiste.</p>`
+  };
+  return textos[cat];
+}
+
+// ══ NAVEGACIÓN DE PANTALLAS ══
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => {
+    s.classList.add('hidden');
+    s.style.display = 'none';
+  });
+  const el = document.getElementById('screen-' + id);
+  el.classList.remove('hidden');
+  el.style.display = 'flex';
+  el.querySelectorAll('.fade-in').forEach(f => {
+    f.style.animation = 'none';
+    f.offsetHeight;
+    f.style.animation = 'fadeUp 0.5s ease forwards';
+  });
+  window.scrollTo(0, 0);
+}
+
+// ══ SELECCIÓN DE GIRO Y TAMAÑO ══
+function selGiro(btn, val) {
+  document.querySelectorAll('.giro-btn').forEach(b => b.classList.remove('sel'));
+  btn.classList.add('sel');
+  S.giro = val;
+  checkDatosReady();
+}
+
+function selTamano(btn, key, label) {
+  document.querySelectorAll('.tamano-btn').forEach(b => b.classList.remove('sel'));
+  btn.classList.add('sel');
+  S.tamanoKey = key;
+  S.tamanoLabel = label;
+  checkDatosReady();
+}
+
+function checkDatosReady() {
+  const nombre = document.getElementById('d-nombre').value.trim();
+  const empresa = document.getElementById('d-empresa').value.trim();
+  const ok = nombre && empresa && S.giro && S.tamanoKey;
+  document.getElementById('btn-iniciar').disabled = !ok;
+}
+
+document.getElementById('d-nombre').addEventListener('input', checkDatosReady);
+document.getElementById('d-empresa').addEventListener('input', checkDatosReady);
+
+// ══ INICIAR QUIZ ══
+function iniciarQuiz() {
+  S.nombre = document.getElementById('d-nombre').value.trim();
+  S.empresa = document.getElementById('d-empresa').value.trim();
+  S.preguntaActual = 0;
+  S.respuestas = [null, null, null, null, null];
+  S.perfilPuntos = { DECIDIDOR: 0, ANALITICO: 0, RELACIONAL: 0 };
+  S.catPuntos = { A: 0, B: 0, C: 0, D: 0 };
+  showScreen('quiz');
+  renderPregunta();
+}
+
+// ══ RENDER PREGUNTA ══
+function renderPregunta() {
+  const q = PREGUNTAS[S.preguntaActual];
+  const i = S.preguntaActual;
+
+  document.getElementById('q-num').textContent = i + 1;
+  document.getElementById('q-area').textContent = q.area;
+  document.getElementById('q-question').textContent = q.pregunta;
+  document.getElementById('quiz-progress').style.width = ((i / 5) * 100) + '%';
+
+  // Botón back
+  document.getElementById('btn-back-q').style.visibility = i === 0 ? 'hidden' : 'visible';
+
+  // Label botón next
+  document.getElementById('btn-next-label').textContent = i === 4 ? 'Ver mi resultado →' : 'Siguiente →';
+
+  // Opciones
+  const container = document.getElementById('q-options');
+  container.innerHTML = '';
+  q.opciones.forEach((opt, idx) => {
+    const btn = document.createElement('button');
+    btn.className = 'quiz-opt' + (S.respuestas[i] === idx ? ' sel' : '');
+    btn.innerHTML = `<div class="opt-letter">${opt.letra}</div><div class="opt-content"><div class="opt-text">${opt.texto}</div></div>`;
+    btn.onclick = () => selectAnswer(idx);
+    container.appendChild(btn);
+  });
+
+  updateNextBtn();
+
+  // Animar card
+  const card = document.getElementById('quiz-card');
+  card.style.animation = 'none';
+  card.offsetHeight;
+  card.style.animation = 'fadeUp 0.4s ease forwards';
+}
+
+function selectAnswer(idx) {
+  S.respuestas[S.preguntaActual] = idx;
+  document.querySelectorAll('.quiz-opt').forEach((btn, i) => {
+    btn.classList.toggle('sel', i === idx);
+    const letter = btn.querySelector('.opt-letter');
+    letter.style.background = i === idx ? 'var(--accent)' : '';
+    letter.style.color = i === idx ? 'white' : '';
+    letter.style.borderColor = i === idx ? 'var(--accent)' : '';
+  });
+  updateNextBtn();
+}
+
+function updateNextBtn() {
+  const btn = document.getElementById('btn-next-q');
+  const hasAnswer = S.respuestas[S.preguntaActual] !== null;
+  btn.classList.toggle('ready', hasAnswer);
+}
+
+function nextQuestion() {
+  if (S.respuestas[S.preguntaActual] === null) return;
+
+  // Acumular puntos
+  const q = PREGUNTAS[S.preguntaActual];
+  const opt = q.opciones[S.respuestas[S.preguntaActual]];
+  S.catPuntos[opt.cat]++;
+  S.perfilPuntos[opt.perfil]++;
+
+  if (S.preguntaActual < 4) {
+    S.preguntaActual++;
+    renderPregunta();
+  } else {
+    showScreen('contacto');
+  }
+}
+
+function prevQuestion() {
+  if (S.preguntaActual > 0) {
+    // Restar puntos de la respuesta actual si existe
+    const q = PREGUNTAS[S.preguntaActual];
+    if (S.respuestas[S.preguntaActual] !== null) {
+      const opt = q.opciones[S.respuestas[S.preguntaActual]];
+      S.catPuntos[opt.cat] = Math.max(0, S.catPuntos[opt.cat] - 1);
+      S.perfilPuntos[opt.perfil] = Math.max(0, S.perfilPuntos[opt.perfil] - 1);
+    }
+    S.preguntaActual--;
+    renderPregunta();
+  }
+}
+
+// ══ CALCULAR RESULTADOS ══
+function calcularCategoria() {
+  const p = S.catPuntos;
+  const max = Math.max(p.A, p.B, p.C, p.D);
+  if (p.A === max) return 1;
+  if (p.B === max) return 2;
+  if (p.C === max) return 3;
+  return 4;
+}
+
+function calcularPerfil() {
+  const p = S.perfilPuntos;
+  const max = Math.max(p.DECIDIDOR, p.ANALITICO, p.RELACIONAL);
+  if (p.DECIDIDOR === max) return 'DECIDIDOR';
+  if (p.ANALITICO === max) return 'ANALITICO';
+  return 'RELACIONAL';
+}
+
+// ══ MOSTRAR RESULTADO ══
+function mostrarResultado() {
+  const wa = document.getElementById('c-whatsapp').value.trim();
+  const email = document.getElementById('c-email').value.trim();
+  if (!wa || !email) { alert('Por favor ingresa tu WhatsApp y correo para ver tu diagnóstico.'); return; }
+
+  S.whatsapp = wa;
+  S.email = email;
+
+  const catNum = calcularCategoria();
+  const perfil = calcularPerfil();
+  const cat = CATEGORIAS[catNum];
+
+  // Poblar resultado
+  document.getElementById('res-bg-text').textContent = cat.bgText;
+  document.getElementById('res-bg-text').style.color = cat.color;
+
+  const badge = document.getElementById('res-badge');
+  badge.textContent = `${cat.emoji} ${cat.badge}`;
+  badge.style.background = cat.color + '22';
+  badge.style.border = `1px solid ${cat.color}55`;
+  badge.style.color = cat.color;
+
+  document.getElementById('res-titulo').textContent = cat.titulo;
+  document.getElementById('res-empresa').textContent = `${S.empresa} · ${S.tamanoLabel} personas`;
+
+  document.getElementById('res-body').innerHTML = getTextoNarrativo(catNum, S.nombre, S.empresa, S.giro, S.tamanoKey);
+
+  const perdida = document.getElementById('res-perdida');
+  perdida.style.background = cat.color + '12';
+  perdida.style.border = `1px solid ${cat.color}30`;
+  perdida.innerHTML = `
+    <div class="perdida-label" style="color:${cat.color}">Rango orientativo de pérdida</div>
+    <div class="perdida-rango" style="color:${cat.color}">${cat.perdidaRango}</div>
+    <div class="perdida-nota">${cat.perdidaNota}</div>
+  `;
+
+  document.getElementById('res-siguiente').textContent = cat.siguiente;
+
+  // Link WhatsApp con contexto
+  const msg = encodeURIComponent(
+    `Hola, soy ${S.nombre} de ${S.empresa}. Hice el diagnóstico en su sitio y quedé en la categoría "${cat.badge}". Me gustaría hablar sobre mi caso.`
+  );
+  document.getElementById('btn-wa-resultado').href = `https://wa.me/521XXXXXXXXXX?text=${msg}`;
+
+  // Barra de progreso completa
+  document.getElementById('quiz-progress') && (document.getElementById('quiz-progress').style.width = '100%');
+
+  // Generar bloque para N8N
+  const bloqueN8N = {
+    nombre: S.nombre,
+    empresa: S.empresa,
+    giro: S.giro,
+    tamano: S.tamanoKey,
+    whatsapp: S.whatsapp,
+    email: S.email,
+    categoria_resultado: catNum,
+    categoria_nombre: cat.badge,
+    perfil_orientativo: perfil,
+    puntos_categoria: S.catPuntos,
+    puntos_perfil: S.perfilPuntos,
+    respuestas: S.respuestas,
+    utm_source: UTM.source,
+    utm_medium: UTM.medium,
+    utm_campaign: UTM.campaign,
+    utm_content: UTM.content,
+    utm_term: UTM.term,
+    url_completa: window.location.href,
+    timestamp: new Date().toISOString()
+  };
+
+  console.log('=== BLOQUE N8N ===');
+  console.log(JSON.stringify(bloqueN8N, null, 2));
+
+  // Aquí va el webhook de N8N:
+  // fetch('https://tu-n8n.com/webhook/quiz', {
+  //   method: 'POST',
+  //   headers: { 'Content-Type': 'application/json' },
+  //   body: JSON.stringify(bloqueN8N)
+  // });
+
+  showScreen('resultado');
+}
+
+// ══ COPIAR RESULTADO ══
+function copiarResultado() {
+  const cat = CATEGORIAS[calcularCategoria()];
+  const texto = `DIAGNÓSTICO ELITE SIGMA COMPANY\n\n${S.nombre} · ${S.empresa}\n\nCategoría: ${cat.badge}\n\nRango de pérdida estimada: ${cat.perdidaRango}\n\n${cat.siguiente}\n\nElite Sigma Company · Consultoría de Mejora Continua`;
+  navigator.clipboard.writeText(texto).then(() => {
+    alert('Diagnóstico copiado al portapapeles.');
+  });
+}
+</script>
+</body>
+</html>
